@@ -219,8 +219,12 @@ class HTMLCore {
 		// construct absolute path using current controller path
 		if(!preg_match("/^(\/|http[s]:\/\/)/", $action)) {
 			if(preg_match("/^\?/", $action)) {
-				global $page;
-				$action = $page->url."/".$action;
+				if(preg_match("/\/$/", page()->url)) {
+					$action = page()->url.$action;
+				}
+				else {
+					$action = page()->url."/".$action;
+				}
 			}
 			else {
 				$action = $this->path."/".$action;
