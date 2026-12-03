@@ -391,7 +391,7 @@ class Navigation extends Model {
 			if($response["http_code"] === 200) {
 				return ["status" => "success", "code" => $response["http_code"]];
 			}
-			else if(preg_match("/^4/", $response["http_code"])) {
+			else if($response["http_code"] === 404) {
 				return ["status" => "error", "code" => $response["http_code"]];
 			}
 			else {
