@@ -365,7 +365,7 @@ class Navigation extends Model {
 					return $result;
 				}
 				else if($result["status"] === "warning") {
-					message()->addMessage("Link returned unexpected http code: $result", ["type" => "warning"]);
+					message()->addMessage("Link returned unexpected http code: ".print_r($result, true), ["type" => "warning"]);
 					return $result;
 				}
 				else {
