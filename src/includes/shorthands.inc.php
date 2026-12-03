@@ -70,8 +70,8 @@ $__supermember = false;
 function supermember() {
 	global $__supermember;
 	if(!$__supermember) {
-		include_once("classes/supermember/supermember.class.php");
-		include_once("classes/supermember/supermember.core.class.php");
+		include_once("classes/member/supermember.class.php");
+		include_once("classes/member/supermember.core.class.php");
 		$__supermember = new SuperMember();
 	}
 	return $__supermember;

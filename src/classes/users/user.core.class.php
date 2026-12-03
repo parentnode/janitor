@@ -356,9 +356,7 @@ class UserCore extends Model {
 			$user["maillists"] = $this->getMaillists();
 
 			if((defined("SITE_MEMBERS") && SITE_MEMBERS)) {
-				$MC = new Member();
-
-				$user["membership"] = $MC->getMembership();
+				$user["membership"] = member()->getMembership();
 			}
 
 			return $user;

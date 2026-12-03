@@ -142,7 +142,7 @@ if(is_array($action) && count($action)) {
 		else if(security()->validateCsrfToken() && preg_match("/[a-zA-Z]+/", $action[1])) {
 
 			// change model to Member
-			$model = new Member();
+			$model = member();
 			// remove "membership" element from action
 			array_shift($action);
 			

@@ -1038,9 +1038,6 @@ class SetupCore extends Itemtype {
 		// Is database connection enabled
 		if(defined("SITE_DB") && SITE_DB) {
 
-			include_once("classes/users/superuser.class.php");
-			$UC = new SuperUser();
-
 			// check if database already contains users
 			$query = new Query();
 			$users = false;
@@ -1053,7 +1050,7 @@ class SetupCore extends Itemtype {
 
 				// Does users table exist
 				if($query->sql("SHOW TABLES LIKE 'users'")) {
-					$users = $UC->getUsers();
+					$users = superuser()->getUsers();
 				}
 
 			}
@@ -1885,8 +1882,8 @@ class SetupCore extends Itemtype {
 
 
 			// Can only be included after SITE_DB has been declared
-			include_once("classes/users/superuser.class.php");
-			$UC = new SuperUser();
+			// include_once("classes/users/superuser.class.php");
+			$UC = superuser();
 
 
 

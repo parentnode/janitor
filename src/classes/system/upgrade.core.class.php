@@ -1277,7 +1277,7 @@ class UpgradeCore extends Model {
 					continue;
 				}
 
-				preg_match("/type\.([A-Za-z]+)\.class/", $itemtype_class, $match);
+				preg_match("/type\.([A-Za-z]+)(\.core)?\.class/", $itemtype_class, $match);
 				$itemtype["name"] = $match[1];
 				$itemtype["classfile"] = $itemtype_class;
 
@@ -2128,7 +2128,7 @@ class UpgradeCore extends Model {
 		if((defined("SITE_SHOP") && SITE_SHOP)) {
 
 			$query = new Query();
-			$UC = new SuperUser();
+			// $UC = new SuperUser();
 			// $SC = new SuperShop();
 
 			$count = 0;
@@ -2143,7 +2143,7 @@ class UpgradeCore extends Model {
 				foreach($orders as $order) {
 
 					if(!$order["billing_name"]) {
-						$user = $UC->getUsers(["user_id" => $order["user_id"]]);
+						$user = superuser()->getUsers(["user_id" => $order["user_id"]]);
 
 						// create base data update sql
 						$sql = "UPDATE ".supershop()->db_orders." SET ";

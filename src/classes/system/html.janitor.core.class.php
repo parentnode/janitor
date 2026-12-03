@@ -1706,10 +1706,8 @@ class JanitorHTMLCore {
 		// only show orders if user has access
 		if(security()->validatePath("/janitor/admin/member/list")) {
 
-			include_once("classes/users/superuser.class.php");
-			include_once("classes/users/supermember.class.php");
-			$model = new SuperUser();
-			$MC = new SuperMember();
+			$model = superuser();
+			$MC = supermember();
 
 			$memberships = items()->getItems(array("itemtype" => "membership", "status" => 1, "extend" => true));
 

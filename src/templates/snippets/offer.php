@@ -53,8 +53,7 @@ if($item) {
 
 
 	if(defined("SITE_MEMBERS") && SITE_MEMBERS) {
-		$MC = new Member();
-		$membership = $MC->getMembership();
+		$membership = member()->getMembership();
 		if($membership && $membership["item"] && $membership["item"]["status"] == 1) {
 
 			$price_types = page()->priceTypes();
