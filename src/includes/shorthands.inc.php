@@ -77,6 +77,18 @@ function supermember() {
 	return $__supermember;
 }
 
+
+$__superuser = false;
+function superuser() {
+	global $__superuser;
+	if(!$__superuser) {
+		include_once("classes/users/superuser.class.php");
+		include_once("classes/users/superuser.core.class.php");
+		$__superuser = new SuperUser();
+	}
+	return $__superuser;
+}
+
 // Shorthand auto initializer for payment access
 $__payment = false;
 function payment() {
@@ -260,6 +272,18 @@ function message() {
 		$__message = new Message();
 	}
 	return $__message;
+}
+
+// Shorthand auto initializer for message access
+$__upgrade = false;
+function upgrade() {
+	global $__upgrade;
+	if(!$__upgrade) {
+		include_once("classes/system/upgrade.class.php");
+		include_once("classes/system/upgrade.core.class.php");
+		$__upgrade = new Upgrade();
+	}
+	return $__upgrade;
 }
 
 // Shorthand auto initializer for session access

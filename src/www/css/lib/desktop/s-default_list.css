@@ -63,6 +63,8 @@
 #content div.all_items ul.items > li ul.actions {position: absolute; top: 3px; padding: 0; right: 30px;}
 #content p + div.all_items {border-top: 1px solid #bbbbbb;}
 #content div.all_items ul.items > li ul.actions li {padding: 5px 0 5px 5px;}
+
+#content div.all_items ul.items + ul.actions {padding-top: 18px; padding-bottom: 8px;}
 /* MORE ACTION PADDING IF ROW CONTAINS ADDITIONAL INFO */
 
 /*#content div.all_items ul.items > li dl.info+ul.actions li,
@@ -90,6 +92,7 @@
 #content div.filter .field {padding: 0 0 6px;}
 #content div.filter .field label {display: none;}
 #content div.filter .field input {width: 100px; height: 30px; font-size: 12px;}
+
 
 
 

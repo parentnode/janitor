@@ -453,7 +453,7 @@ class JanitorHTMLCore {
 			$model = new Itemtype($item["itemtype"]);
 
 			$owner = items()->getOwners(["item_id" => $item["id"]]);
-			$_ .= '<div class="owner i:defaultOwner i:collapseHeader item_id:'.$item["id"].'">';
+			$_ .= '<div class="owner panel i:defaultOwner i:collapseHeader item_id:'.$item["id"].'">';
 			$_ .= '<h2>Owner</h2>';
 
 			$_ .= '<fieldset>';
@@ -513,7 +513,7 @@ class JanitorHTMLCore {
 			}
 
 
-			$_ .= '<div class="sindex i:defaultSindex i:collapseHeader item_id:'.$item["id"].'" data-check-sindex="'.security()->validPath($this->path."/checkSindex/".$item["id"]).'">';
+			$_ .= '<div class="sindex panel i:defaultSindex i:collapseHeader item_id:'.$item["id"].'" data-check-sindex="'.security()->validPath($this->path."/checkSindex/".$item["id"]).'">';
 			$_ .= '<h2>sindex</h2>';
 			$_ .= '<p>The <em>sindex</em> is a Search engine optimized item identified, typically used in URL\'s.</p>';
 			$_ .= '<p>The <em>sindex</em> value is deducted from the item <em>name</em> when you create a new item in Janitor. While the name of the item may be updated later, the <em>sindex</em> value remains the same to avoid breaking links.</p>';
@@ -569,7 +569,7 @@ class JanitorHTMLCore {
 
 			$model = new Itemtype($item["itemtype"]);
 
-			$_ .= '<div class="canonical i:defaultCanonical i:collapseHeader item_id:'.$item["id"].'">';
+			$_ .= '<div class="canonical panel i:defaultCanonical i:collapseHeader item_id:'.$item["id"].'">';
 			$_ .= '<h2>Canonical Url</h2>';
 			$_ .= '<p>The canonical url is important to provide search engines with a unique url for this item. They require this to clearly identify the original vs. possible duplicates</p>';
 			$_ .= '<p>Select the preferred option as the canonical url for this item below.</p>';
@@ -615,7 +615,7 @@ class JanitorHTMLCore {
 
 		$_ = '';
 
-		$_ .= '<div class="previewurl i:defaultpreviewurl i:collapseHeader item_id:'.$item["id"].'">';
+		$_ .= '<div class="previewurl panel i:defaultpreviewurl i:collapseHeader item_id:'.$item["id"].'">';
 		$_ .= '<h2>Preview</h2>';
 		$_ .= '<p>Preview this page here: <br />';
 		$_ .= '<a href="'.$item["canonical"].'" target="_blank">'.$item["canonical"].'</a>';
@@ -653,7 +653,7 @@ class JanitorHTMLCore {
 			}
 
 
-			$_ .= '<div class="developer i:defaultDeveloper i:collapseHeader item_id:'.$item["id"].'">';
+			$_ .= '<div class="developer panel i:defaultDeveloper i:collapseHeader item_id:'.$item["id"].'">';
 			$_ .= '<h2>'.$title.'</h2>';
 
 			if($paragraph) {
@@ -758,7 +758,7 @@ class JanitorHTMLCore {
 
 		$_ = '';
 		$_ .= '<div';
-			$_ .= HTML()->attribute("class", "tags", "item_id:".$item["id"], $class, $class_init);
+			$_ .= HTML()->attribute("class", "tags", "panel", "item_id:".$item["id"], $class, $class_init);
 			$_ .= HTML()->jsData(["tags", "custom" => [
 				"limit" => $limit,
 				"context-input-label" => $context_input_label,
@@ -809,7 +809,7 @@ class JanitorHTMLCore {
 
 		$_ = '';
 
-		$_ .= '<div class="'.$class.'">';
+		$_ .= '<div class="'.$class.' panel">';
 		$_ .= '<h2>'.$label.' ('.count($file_input_value).')</h2>';
 
 		if($text) {
@@ -861,7 +861,7 @@ class JanitorHTMLCore {
 		$_ = "";
 
 		// default view
-		$_ .= '<div class="'.$class.'">';
+		$_ .= '<div class="'.$class.' panel">';
 		$_ .= '<h2>'.$label.'</h2>';
 
 		$_ .= $model->formStart($this->path."/addFile", ["class" => "upload labelstyle:inject", "item_id" => $item["id"]]);
@@ -907,7 +907,7 @@ class JanitorHTMLCore {
 			}
 
 
-			$_ .= '<div class="comments i:defaultComments i:collapseHeader item_id:'.$item["id"].'"'.HTML()->jsData(["comments"]).'>';
+			$_ .= '<div class="comments panel i:defaultComments i:collapseHeader item_id:'.$item["id"].'"'.HTML()->jsData(["comments"]).'>';
 			$_ .= '<h2>Comments ('.($item["comments"] ? count($item["comments"]) : 0).')</h2>';
 
 			$_ .= $this->commentList($item["comments"]);
@@ -967,7 +967,7 @@ class JanitorHTMLCore {
 
 		$_ = '';
 
-		$_ .= '<div class="prices i:defaultPrices i:collapseHeader item_id:'.$item["id"].'"'.$model->jsData(["prices"]).'>';
+		$_ .= '<div class="prices panel i:defaultPrices i:collapseHeader item_id:'.$item["id"].'"'.$model->jsData(["prices"]).'>';
 		$_ .= '<h2>Prices (' . ((isset($item["prices"]) && $item["prices"]) ? count($item["prices"]) : 0) .')</h2>';
 
 		if($text) {
@@ -1009,7 +1009,7 @@ class JanitorHTMLCore {
 
 			$subscription_options = $model->toOptions(page()->subscriptionMethods(), "id", "name", array("add" => array("" => " - ")));
 
-			$_ .= '<div class="subscription_method i:defaultSubscriptionmethod i:collapseHeader item_id:'.$item["id"].'"'.$model->jsData(["subscriptions"]).'>';
+			$_ .= '<div class="subscription_method panel i:defaultSubscriptionmethod i:collapseHeader item_id:'.$item["id"].'"'.$model->jsData(["subscriptions"]).'>';
 			$_ .= '<h2>Subscription settings</h2>';
 			$_ .= '<dl class="info">';
 				$_ .= '<dt class="subscription_method">Subscription period</dt>';
@@ -1386,7 +1386,7 @@ class JanitorHTMLCore {
 		// if QnA tag exists, find QnA items and list them
 
 		$_ = '';
-		$_ .= '<div class="qnas i:defaultQnas item_id:'.$item["id"].'"'.HTML()->jsData(["qna"]).'>';
+		$_ .= '<div class="qnas panel i:defaultQnas item_id:'.$item["id"].'"'.HTML()->jsData(["qna"]).'>';
 		$_ .= '<h2>Questions and Answers</h2>';
 
 

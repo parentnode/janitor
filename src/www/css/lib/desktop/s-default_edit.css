@@ -38,42 +38,42 @@
 /* EDIT VIEW - ITEM */
 #content .scene > div.item {padding: 0 0 15px; border-bottom: 1px solid #bbbbbb;}
 #content .scene > div.item:last-child {border: none;}
+
 #content .scene.defaultEdit > div.item .actions {text-align: left; padding-bottom: 10px;}
 #content .scene.defaultEdit > div.item .actions li {padding: 0 5px 10px;}
 
+#content .scene.defaultEdit > div.panel {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
+#content .scene.defaultEdit > div.panel form {padding-bottom: 15px;}
+
+
 
 /* EDIT OWNER */
-#content .scene.defaultEdit > div.owner {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
-#content .scene.defaultEdit > div.owner form {padding-bottom: 15px;}
+#content .scene.defaultEdit > div.owner {}
 
 /* EDIT/VIEW SINDEX */
-#content .scene.defaultEdit > div.sindex {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
-#content .scene.defaultEdit > div.sindex form {padding-bottom: 15px;}
+#content .scene.defaultEdit > div.sindex {}
 #content .scene.defaultEdit > div.sindex ul.actions + form {padding-top: 20px;}
 
 /* EDIT CANONICAL */
-#content .scene.defaultEdit > div.canonical {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
-#content .scene.defaultEdit > div.canonical form {padding-bottom: 15px;}
+#content .scene.defaultEdit > div.canonical {}
 
 /* EDIT PREVIEW */
-#content .scene.defaultEdit > div.previewurl {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
-#content .scene.defaultEdit > div.previewurl form {padding-bottom: 15px;}
+#content .scene.defaultEdit > div.previewurl {}
 
 /* DEVELOPER SETTINGS */
-#content .scene.defaultEdit > div.developer {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
-#content .scene.defaultEdit > div.developer form {padding-bottom: 15px;}
+#content .scene.defaultEdit > div.developer {}
 
 
 
 /* EDIT MEDIA */
-#content .scene.defaultEdit > div.media {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
-#content .scene.defaultEdit > div.media form.upload {text-align: left; position: relative; z-index: 2;}
+#content .scene.defaultEdit > div.media {}
+#content .scene.defaultEdit > div.media form.upload {text-align: left; position: relative; z-index: 2; padding: 0;}
 #content .scene.defaultEdit > div.media form.upload > .actions {display: none;}
 
 
 
 /* COMMENTS */
-#content .scene.defaultEdit > div.comments {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
+#content .scene.defaultEdit > div.comments {}
 #content .scene.defaultEdit > div.comments ul.comments > li {display: block; border-bottom: 1px solid #dedede; position: relative; padding: 15px 0 5px;}
 #content .scene.defaultEdit > div.comments ul.comments > li:last-child {border: none; padding-bottom: 20px;}
 #content .scene.defaultEdit > div.comments ul.comments > li ul.info {padding-bottom: 5px;}
@@ -86,7 +86,7 @@
 
 
 /* PRICES */
-#content .scene.defaultEdit > div.prices {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
+#content .scene.defaultEdit > div.prices {}
 #content .scene.defaultEdit > div.prices > div > form {padding-bottom: 10px; padding-top: 5px;}
 #content .scene.defaultEdit > div.prices .field {display: inline-block; vertical-align: top; padding: 0 5px 30px 0; position: static;}
 #content .scene.defaultEdit > div.prices .field .indicator {display: none;}
@@ -126,7 +126,7 @@
 
 
 /* SUBSCRIPTIONS */
-#content .scene.defaultEdit > div.subscription_method {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
+#content .scene.defaultEdit > div.subscription_method {}
 #content .scene.defaultEdit > div.subscription_method dl.info {padding-bottom: 20px;}
 #content .scene.defaultEdit > div.subscription_method ul.actions.change {padding-bottom: 10px;}
 #content .scene.defaultEdit > div.subscription_method div.change_subscription_method {display: none;}
@@ -154,7 +154,7 @@
 #content .scene.defaultEdit > div.todos ul.todos > li a {color: #313942 !important;}
 */
 
-#content .scene.defaultEdit > div.qnas {padding: 0; border-bottom: 1px solid #bbbbbb; position: relative;}
+#content .scene.defaultEdit > div.qnas {}
 #content .scene.defaultEdit > div.qnas ul.qnas {}
 #content .scene.defaultEdit > div.qnas ul.qnas > li ul.info {padding: 0 30px 0px;}
 #content .scene.defaultEdit > div.qnas ul.qnas > li ul.info li {display: inline-block; vertical-align: top;}
